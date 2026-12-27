@@ -1,0 +1,18 @@
+# This repository has no test suite; this workflow exists so the CircleCI app
+# reports a real pipeline result instead of "No configuration was found".
+version: 2.1
+
+jobs:
+  plugin-lint:
+    docker:
+      - image: cimg/php:8.4
+    steps:
+      - checkout
+      - run:
+          name: Syntax-check the plugin entry point
+          command: php -l init.php
+
+workflows:
+  ci:
+    jobs:
+      - plugin-lint
